@@ -25,8 +25,8 @@ func BenchmarkUncontendedWeightedAcquire(b *testing.B) {
 		b.ReportAllocs()
 		for b.Loop() {
 			permit, acquired, acquireErr := sem.TryAcquire(1)
-			if acquireErr != nil || !acquired {
-				b.Fatalf("TryAcquire() = %t, %v", acquired, acquireErr)
+			if acquireErr != nil || !acquired || permit == nil {
+				b.Fatalf("TryAcquire() = %v, %t, %v", permit, acquired, acquireErr)
 			}
 			if err := permit.Release(); err != nil {
 				b.Fatal(err)
@@ -85,8 +85,8 @@ func BenchmarkUncontendedWeightedAcquire(b *testing.B) {
 		b.ReportAllocs()
 		for b.Loop() {
 			permit, acquired, acquireErr := sem.TryAcquire(1)
-			if acquireErr != nil || !acquired {
-				b.Fatalf("TryAcquire() = %t, %v", acquired, acquireErr)
+			if acquireErr != nil || !acquired || permit == nil {
+				b.Fatalf("TryAcquire() = %v, %t, %v", permit, acquired, acquireErr)
 			}
 			if err := permit.Release(); err != nil {
 				b.Fatal(err)
@@ -239,7 +239,7 @@ func BenchmarkCanceledAcquire(b *testing.B) {
 
 	b.Run("x-sync-v0.23.0", func(b *testing.B) {
 		sem := xsemaphore.NewWeighted(1)
-		if err := sem.Acquire(context.Background(), 1); err != nil {
+		if err := sem.Acquire(context.WithoutCancel(ctx), 1); err != nil {
 			b.Fatal(err)
 		}
 		defer sem.Release(1)
@@ -253,7 +253,7 @@ func BenchmarkCanceledAcquire(b *testing.B) {
 
 	b.Run("kit4go-v0.9.1", func(b *testing.B) {
 		sem := kitsemaphore.New(1)
-		if err := sem.Acquire(context.Background(), 1); err != nil {
+		if err := sem.Acquire(context.WithoutCancel(ctx), 1); err != nil {
 			b.Fatal(err)
 		}
 		defer sem.Release(1)

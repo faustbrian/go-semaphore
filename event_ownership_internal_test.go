@@ -8,8 +8,8 @@ func TestDrainedEventsAreOwnedAndDisabledBufferRetainsNothing(t *testing.T) {
 		t.Fatal(err)
 	}
 	permit, acquired, err := sem.TryAcquire(1)
-	if err != nil || !acquired {
-		t.Fatalf("TryAcquire = %t, %v", acquired, err)
+	if err != nil || !acquired || permit == nil {
+		t.Fatalf("TryAcquire = %v, %t, %v", permit, acquired, err)
 	}
 	first := sem.DrainEvents()
 	if len(first.Events) != 1 || first.Events[0].Kind != EventAdmitted {
@@ -31,8 +31,8 @@ func TestDrainedEventsAreOwnedAndDisabledBufferRetainsNothing(t *testing.T) {
 		t.Fatal(err)
 	}
 	permit, _, err = disabled.TryAcquire(1)
-	if err != nil {
-		t.Fatal(err)
+	if err != nil || permit == nil {
+		t.Fatalf("TryAcquire() = %v, %v", permit, err)
 	}
 	if err := permit.Release(); err != nil {
 		t.Fatal(err)
@@ -49,8 +49,8 @@ func TestDroppedEventCountSaturates(t *testing.T) {
 	}
 	sem.droppedEvents = ^uint64(0)
 	permit, _, err := sem.TryAcquire(1)
-	if err != nil {
-		t.Fatal(err)
+	if err != nil || permit == nil {
+		t.Fatalf("TryAcquire() = %v, %v", permit, err)
 	}
 	if err := permit.Release(); err != nil {
 		t.Fatal(err)
