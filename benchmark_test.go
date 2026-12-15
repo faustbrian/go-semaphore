@@ -75,7 +75,7 @@ func BenchmarkUncontendedWeightedAcquire(b *testing.B) {
 }
 
 // BenchmarkContendedWeightedAcquire measures parallel unit-weight handoff at
-// capacity two. Construction precedes RunParallel; the channel, Cond and kit4go
+// capacity two. Construction precedes RunParallel; the channel and Cond
 // references do not preserve the owned FIFO/queue/lifecycle contract.
 func BenchmarkContendedWeightedAcquire(b *testing.B) {
 	const capacity = 2
@@ -210,9 +210,8 @@ func BenchmarkCancellationQueueDepth(b *testing.B) {
 }
 
 // BenchmarkStrictFIFOHeadOfLine measures complete weighted queue handoff,
-// including construction and goroutine setup. The owned queue uses observable
-// waiter counts; the x/sync reference uses scheduler yields, so this is not proof
-// of identical queue ordering or a like-for-like scheduling cost.
+// including construction and goroutine setup with observable waiter counts.
+// The x/sync comparison runs in the benchmarks/comparison module.
 func BenchmarkStrictFIFOHeadOfLine(b *testing.B) {
 	b.Run("semaphore-bounded-owned", func(b *testing.B) {
 		for b.Loop() {
