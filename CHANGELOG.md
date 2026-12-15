@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+### Changed
+
+- Move the x/sync and kit4go benchmark references and the x/sync behavior
+  comparison into the non-releasable `benchmarks/comparison` module. The
+  semaphore module no longer requires `golang.org/x/sync` or
+  `github.com/v8fg/kit4go`, so consumers no longer get them in their module
+  graph. No import path or API changes.
+
 ### Documentation
 
 - Add a cookbook page on bounded `Map` and `Each` with

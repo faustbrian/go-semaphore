@@ -35,10 +35,7 @@
       "reverse_owned_dependencies": [
         "github.com/faustbrian/go-service/integration/adoption"
       ],
-      "external_runtime_dependencies": [
-        "github.com/v8fg/kit4go",
-        "golang.org/x/sync"
-      ],
+      "external_runtime_dependencies": [],
       "required_services": [],
       "build_tags": [],
       "test_tags": [],
@@ -133,6 +130,53 @@
         "lint": true,
         "mutation": true,
         "race": true,
+        "security": true,
+        "tests": true
+      }
+    },
+    {
+      "directory": "benchmarks/comparison",
+      "module_path": "github.com/faustbrian/go-semaphore/benchmarks/comparison",
+      "go_version": "1.27.0",
+      "packages": [],
+      "purpose": "This non-releasable module isolates comparison dependencies from the public semaphore module. It benchmarks the semaphore beside x/sync and kit4go and checks their recorded behavioral differences.",
+      "lifecycle": "internal",
+      "kind": "benchmark harness",
+      "releasable": false,
+      "family": "resilience",
+      "family_label": "Resilience",
+      "family_description": "Explicit admission, isolation, retry, amplification, and failure policies.",
+      "family_order": 5,
+      "version": "unreleased",
+      "tag_prefix": "benchmarks/comparison/v",
+      "owned_dependencies": [
+        "github.com/faustbrian/go-semaphore/v2"
+      ],
+      "reverse_owned_dependencies": [],
+      "external_runtime_dependencies": [
+        "github.com/v8fg/kit4go",
+        "golang.org/x/sync"
+      ],
+      "required_services": [],
+      "build_tags": [],
+      "test_tags": [],
+      "interoperability_tools": [],
+      "specifications": [],
+      "conformance_corpora": [],
+      "provenance": [],
+      "goal_files": [],
+      "goal_status": "not-applicable",
+      "goal_evidence": [],
+      "gates": {
+        "api_compatibility": false,
+        "benchmarks": false,
+        "conformance": false,
+        "coverage": false,
+        "documentation": true,
+        "fuzz": false,
+        "lint": true,
+        "mutation": false,
+        "race": false,
         "security": true,
         "tests": true
       }

@@ -31,6 +31,8 @@ results are not claimed freshly run. Shared objective-check CI rollout is pendin
 | observation.go | Event/Batch fields missing; caller-owned copies are mutable, not immutable; loss saturates while ordinary counters wrap. |
 | architecture_internal_test.go | AST guard protects absence of hidden goroutines/timers/finalizers; terminal waiter cases protect detached queue nodes. |
 | benchmark_test.go | Workloads and non-equivalent reference semantics need comments; churn benchmarks include setup in measurement. |
+| benchmarks/comparison/benchmark_test.go | The full matrix including the x/sync and kit4go references, kept out of the semaphore module graph. |
+| benchmarks/comparison/reference_test.go | Records the zero-weight and oversized-acquire differences from x/sync. |
 | event_ownership_internal_test.go | Owned drain and disabled retention tests are self-describing; overflow case protects saturating loss accounting. |
 | example_test.go | Both unchanged runnable examples demonstrate permit release/Execute ownership. |
 | fuzz_test.go | Numeric trust boundary and accounting invariant need a concise fuzz-target comment. |

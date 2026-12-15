@@ -22,7 +22,11 @@ depths 1/32/256, allocations, and bounded-event-buffer overhead. It compares the
 owned implementation with `golang.org/x/sync/semaphore` v0.23.0, a buffered
 channel, a minimal `sync.Cond` counter, and
 `github.com/v8fg/kit4go/semaphore` v0.9.1. Its semaphore implementation is
-unchanged from the previous v0.9.0 reference.
+unchanged from the previous v0.9.0 reference. The x/sync and kit4go cases run
+in the non-releasable `benchmarks/comparison` module, so semaphore consumers do
+not inherit either library; the root suite keeps the owned, channel and
+`sync.Cond` cases. Run the full matrix from the repository root with
+`go test -run '^$' -bench . -benchmem ./benchmarks/comparison/...`.
 
 Interpret only like-for-like operations. The semantic differences are part of
 the result:
