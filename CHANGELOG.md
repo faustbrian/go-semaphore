@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 2.0.3 - 2026-12-15
+
 ### Changed
 
 - Move the x/sync and kit4go benchmark references and the x/sync behavior

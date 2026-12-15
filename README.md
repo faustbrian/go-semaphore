@@ -24,8 +24,8 @@ migrate imports and lifecycle expectations explicitly when adopting v2.
 ## Adoption entry points
 
 The root module is `github.com/faustbrian/go-semaphore/v2` (stable).
-It requires Go 1.27.0. Pin the published `v2.0.1` root tag
-with `go get github.com/faustbrian/go-semaphore/v2@v2.0.1`.
+It requires Go 1.27.0. Pin the published `v2.0.3` root tag
+with `go get github.com/faustbrian/go-semaphore/v2@v2.0.3`.
 Root subpackages share this module; they need no separate installation.
 
 Start with the [documentation map](docs/index.md) for package selection,
@@ -34,7 +34,7 @@ examples, operational constraints, and contributor references.
 ## Install
 
 ```sh
-go get github.com/faustbrian/go-semaphore/v2@v2.0.0
+go get github.com/faustbrian/go-semaphore/v2@v2.0.3
 ```
 
 ## Quick start
