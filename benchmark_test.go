@@ -9,9 +9,10 @@ import (
 	"time"
 
 	"github.com/faustbrian/go-semaphore/v2"
-	kitsemaphore "github.com/v8fg/kit4go/semaphore"
-	xsemaphore "golang.org/x/sync/semaphore"
 )
+
+// The x/sync and kit4go reference cases live in the benchmarks/comparison
+// module, which keeps those libraries out of the semaphore module graph.
 
 // BenchmarkUncontendedWeightedAcquire measures serial acquire/release at unit
 // capacity. b.Loop excludes construction; reference ownership/event semantics
@@ -34,17 +35,6 @@ func BenchmarkUncontendedWeightedAcquire(b *testing.B) {
 		}
 	})
 
-	b.Run("x-sync-v0.23.0", func(b *testing.B) {
-		sem := xsemaphore.NewWeighted(1)
-		b.ReportAllocs()
-		for b.Loop() {
-			if !sem.TryAcquire(1) {
-				b.Fatal("TryAcquire() rejected")
-			}
-			sem.Release(1)
-		}
-	})
-
 	b.Run("buffered-channel", func(b *testing.B) {
 		permits := make(chan struct{}, 1)
 		b.ReportAllocs()
@@ -60,17 +50,6 @@ func BenchmarkUncontendedWeightedAcquire(b *testing.B) {
 		for b.Loop() {
 			sem.acquire(1)
 			sem.release(1)
-		}
-	})
-
-	b.Run("kit4go-v0.9.1", func(b *testing.B) {
-		sem := kitsemaphore.New(1)
-		b.ReportAllocs()
-		for b.Loop() {
-			if !sem.TryAcquire(1) {
-				b.Fatal("TryAcquire() rejected")
-			}
-			sem.Release(1)
 		}
 	})
 
@@ -96,7 +75,7 @@ func BenchmarkUncontendedWeightedAcquire(b *testing.B) {
 }
 
 // BenchmarkContendedWeightedAcquire measures parallel unit-weight handoff at
-// capacity two. Construction precedes RunParallel; the channel, Cond and kit4go
+// capacity two. Construction precedes RunParallel; the channel and Cond
 // references do not preserve the owned FIFO/queue/lifecycle contract.
 func BenchmarkContendedWeightedAcquire(b *testing.B) {
 	const capacity = 2
@@ -120,19 +99,6 @@ func BenchmarkContendedWeightedAcquire(b *testing.B) {
 		})
 	})
 
-	b.Run("x-sync-v0.23.0-fifo-unbounded", func(b *testing.B) {
-		sem := xsemaphore.NewWeighted(capacity)
-		b.ReportAllocs()
-		b.RunParallel(func(parallel *testing.PB) {
-			for parallel.Next() {
-				if err := sem.Acquire(context.Background(), 1); err != nil {
-					b.Fatal(err)
-				}
-				sem.Release(1)
-			}
-		})
-	})
-
 	b.Run("buffered-channel-unweighted", func(b *testing.B) {
 		permits := make(chan struct{}, capacity)
 		b.ReportAllocs()
@@ -151,19 +117,6 @@ func BenchmarkContendedWeightedAcquire(b *testing.B) {
 			for parallel.Next() {
 				sem.acquire(1)
 				sem.release(1)
-			}
-		})
-	})
-
-	b.Run("kit4go-v0.9.1-unfair", func(b *testing.B) {
-		sem := kitsemaphore.New(capacity)
-		b.ReportAllocs()
-		b.RunParallel(func(parallel *testing.PB) {
-			for parallel.Next() {
-				if err := sem.Acquire(context.Background(), 1); err != nil {
-					b.Fatal(err)
-				}
-				sem.Release(1)
 			}
 		})
 	})
@@ -191,30 +144,6 @@ func BenchmarkMixedWeights(b *testing.B) {
 			}
 		}
 	})
-
-	b.Run("x-sync-v0.23.0", func(b *testing.B) {
-		sem := xsemaphore.NewWeighted(16)
-		b.ReportAllocs()
-		for index := 0; b.Loop(); index++ {
-			weight := weights[index%len(weights)]
-			if !sem.TryAcquire(weight) {
-				b.Fatal("TryAcquire() rejected")
-			}
-			sem.Release(weight)
-		}
-	})
-
-	b.Run("kit4go-v0.9.1", func(b *testing.B) {
-		sem := kitsemaphore.New(16)
-		b.ReportAllocs()
-		for index := 0; b.Loop(); index++ {
-			weight := int(weights[index%len(weights)])
-			if !sem.TryAcquire(weight) {
-				b.Fatal("TryAcquire() rejected")
-			}
-			sem.Release(weight)
-		}
-	})
 }
 
 // BenchmarkCanceledAcquire measures rejection by an already-canceled context.
@@ -232,34 +161,6 @@ func BenchmarkCanceledAcquire(b *testing.B) {
 		b.ReportAllocs()
 		for b.Loop() {
 			if _, err := sem.Acquire(ctx, 1); err == nil {
-				b.Fatal("Acquire() admitted canceled context")
-			}
-		}
-	})
-
-	b.Run("x-sync-v0.23.0", func(b *testing.B) {
-		sem := xsemaphore.NewWeighted(1)
-		if err := sem.Acquire(context.WithoutCancel(ctx), 1); err != nil {
-			b.Fatal(err)
-		}
-		defer sem.Release(1)
-		b.ReportAllocs()
-		for b.Loop() {
-			if err := sem.Acquire(ctx, 1); err == nil {
-				b.Fatal("Acquire() admitted canceled context")
-			}
-		}
-	})
-
-	b.Run("kit4go-v0.9.1", func(b *testing.B) {
-		sem := kitsemaphore.New(1)
-		if err := sem.Acquire(context.WithoutCancel(ctx), 1); err != nil {
-			b.Fatal(err)
-		}
-		defer sem.Release(1)
-		b.ReportAllocs()
-		for b.Loop() {
-			if err := sem.Acquire(ctx, 1); err == nil {
 				b.Fatal("Acquire() admitted canceled context")
 			}
 		}
@@ -309,9 +210,8 @@ func BenchmarkCancellationQueueDepth(b *testing.B) {
 }
 
 // BenchmarkStrictFIFOHeadOfLine measures complete weighted queue handoff,
-// including construction and goroutine setup. The owned queue uses observable
-// waiter counts; the x/sync reference uses scheduler yields, so this is not proof
-// of identical queue ordering or a like-for-like scheduling cost.
+// including construction and goroutine setup with observable waiter counts.
+// The x/sync comparison runs in the benchmarks/comparison module.
 func BenchmarkStrictFIFOHeadOfLine(b *testing.B) {
 	b.Run("semaphore-bounded-owned", func(b *testing.B) {
 		for b.Loop() {
@@ -354,36 +254,6 @@ func BenchmarkStrictFIFOHeadOfLine(b *testing.B) {
 				if err := (<-followers).Release(); err != nil {
 					b.Fatal(err)
 				}
-			}
-		}
-	})
-
-	b.Run("x-sync-v0.23.0-unbounded-caller-release", func(b *testing.B) {
-		for b.Loop() {
-			sem := xsemaphore.NewWeighted(8)
-			if err := sem.Acquire(context.Background(), 8); err != nil {
-				b.Fatal(err)
-			}
-			type result struct {
-				weight int64
-				err    error
-			}
-			results := make(chan result, 8)
-			go func() { results <- result{weight: 8, err: sem.Acquire(context.Background(), 8)} }()
-			for range 16 {
-				runtime.Gosched()
-			}
-			for range 7 {
-				go func() { results <- result{weight: 1, err: sem.Acquire(context.Background(), 1)} }()
-				runtime.Gosched()
-			}
-			sem.Release(8)
-			for range 8 {
-				result := <-results
-				if result.err != nil {
-					b.Fatal(result.err)
-				}
-				sem.Release(result.weight)
 			}
 		}
 	})
