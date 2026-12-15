@@ -120,7 +120,6 @@ func BenchmarkContendedWeightedAcquire(b *testing.B) {
 			}
 		})
 	})
-
 }
 
 // BenchmarkMixedWeights cycles through weights 1, 2, 4 and 8 at capacity 16,
@@ -145,7 +144,6 @@ func BenchmarkMixedWeights(b *testing.B) {
 			}
 		}
 	})
-
 }
 
 // BenchmarkCanceledAcquire measures rejection by an already-canceled context.
@@ -167,7 +165,6 @@ func BenchmarkCanceledAcquire(b *testing.B) {
 			}
 		}
 	})
-
 }
 
 // BenchmarkCancellationQueueDepth measures whole queue setup, cancellation and
@@ -261,7 +258,6 @@ func BenchmarkStrictFIFOHeadOfLine(b *testing.B) {
 			}
 		}
 	})
-
 }
 
 func waitForBenchmarkQueue(b *testing.B, sem *semaphore.Semaphore, depth int) {
