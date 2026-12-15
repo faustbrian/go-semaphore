@@ -7,6 +7,7 @@
 
 - [Install and quick start](../README.md#install)
 - [API](api.md)
+- [Cookbook: bounded fan-out with errgroup or go-semaphore](cookbook.md)
 - [Executable examples](../example_test.go)
 - [Package API](https://pkg.go.dev/github.com/faustbrian/go-semaphore/v2)
 

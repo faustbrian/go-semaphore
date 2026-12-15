@@ -4,6 +4,9 @@
 
 ### Documentation
 
+- Add a cookbook page on bounded `Map` and `Each` with
+  `errgroup.SetLimit`, and on when a shared, weighted, queued or observable
+  go-semaphore limit fits better.
 - Clarify FIFO cancellation precedence, permit non-copyability, shutdown versus
   drain, observation ownership, configuration defaults and typed error contracts.
 
