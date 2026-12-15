@@ -11,6 +11,7 @@ certify every current main revision or a deployed application.
 
 - [Documentation](README.md).
 - [API reference](api.md).
+- [Cookbook: bounded fan-out](cookbook.md).
 - [Design and semantics](design.md).
 - [FAQ](faq.md).
 - [Migration](migration.md).
