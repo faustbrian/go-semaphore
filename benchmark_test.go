@@ -35,7 +35,6 @@ func BenchmarkUncontendedWeightedAcquire(b *testing.B) {
 		}
 	})
 
-
 	b.Run("buffered-channel", func(b *testing.B) {
 		permits := make(chan struct{}, 1)
 		b.ReportAllocs()
@@ -53,7 +52,6 @@ func BenchmarkUncontendedWeightedAcquire(b *testing.B) {
 			sem.release(1)
 		}
 	})
-
 
 	b.Run("semaphore-event-buffer", func(b *testing.B) {
 		sem, err := semaphore.New(semaphore.Config{
@@ -100,7 +98,6 @@ func BenchmarkContendedWeightedAcquire(b *testing.B) {
 			}
 		})
 	})
-
 
 	b.Run("buffered-channel-unweighted", func(b *testing.B) {
 		permits := make(chan struct{}, capacity)
@@ -149,7 +146,6 @@ func BenchmarkMixedWeights(b *testing.B) {
 		}
 	})
 
-
 }
 
 // BenchmarkCanceledAcquire measures rejection by an already-canceled context.
@@ -171,7 +167,6 @@ func BenchmarkCanceledAcquire(b *testing.B) {
 			}
 		}
 	})
-
 
 }
 
