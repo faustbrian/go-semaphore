@@ -1,0 +1,40 @@
+{
+  "schema_version": 2,
+  "entries": [
+    {
+      "rule_id": "resource-not-closed",
+      "path": "benchmark_test.go",
+      "message_key": "resource-not-closed",
+      "source_fingerprint": "22c7b7a369760f445b7225bda9fd5293caca121cb999d28cece0414f6751df1e",
+      "count": 1
+    },
+    {
+      "rule_id": "resource-not-closed",
+      "path": "benchmark_test.go",
+      "message_key": "resource-not-closed",
+      "source_fingerprint": "4c982630e543d2b1c8cc878b73ce3423d99c434080c6049cc60dce256fbe7615",
+      "count": 2
+    },
+    {
+      "rule_id": "resource-not-closed",
+      "path": "benchmark_test.go",
+      "message_key": "resource-not-closed",
+      "source_fingerprint": "8958ac7b30e50da70901e469f15979ee543b4425cafaea9b205ef385716691d6",
+      "count": 1
+    },
+    {
+      "rule_id": "resource-not-closed",
+      "path": "benchmark_test.go",
+      "message_key": "resource-not-closed",
+      "source_fingerprint": "bebc3289118170b9b9f29814feb96ddf3ca2e0714067119c13e3ff725d2c7fb6",
+      "count": 1
+    },
+    {
+      "rule_id": "resource-not-closed",
+      "path": "reference_test.go",
+      "message_key": "resource-not-closed",
+      "source_fingerprint": "68f3899a7bb97dfefc8b1ec465920d7cacc55ce3275098b66de4479500d520d6",
+      "count": 1
+    }
+  ]
+}

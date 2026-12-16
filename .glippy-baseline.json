@@ -1,0 +1,61 @@
+{
+  "schema_version": 2,
+  "entries": [
+    {
+      "rule_id": "resource-not-closed",
+      "path": "benchmark_test.go",
+      "message_key": "resource-not-closed",
+      "source_fingerprint": "22c7b7a369760f445b7225bda9fd5293caca121cb999d28cece0414f6751df1e",
+      "count": 1
+    },
+    {
+      "rule_id": "resource-not-closed",
+      "path": "benchmark_test.go",
+      "message_key": "resource-not-closed",
+      "source_fingerprint": "4c982630e543d2b1c8cc878b73ce3423d99c434080c6049cc60dce256fbe7615",
+      "count": 2
+    },
+    {
+      "rule_id": "resource-not-closed",
+      "path": "benchmark_test.go",
+      "message_key": "resource-not-closed",
+      "source_fingerprint": "8958ac7b30e50da70901e469f15979ee543b4425cafaea9b205ef385716691d6",
+      "count": 1
+    },
+    {
+      "rule_id": "resource-not-closed",
+      "path": "fuzz_test.go",
+      "message_key": "resource-not-closed",
+      "source_fingerprint": "0f8e61c84d7d100aff4c784bb2663248cc1542717028d65beb7fcf48556de56a",
+      "count": 1
+    },
+    {
+      "rule_id": "resource-not-closed",
+      "path": "hardening_test.go",
+      "message_key": "resource-not-closed",
+      "source_fingerprint": "47c9b618240164f39c64e3f11de7f81c1ef838f4055a7ad8dd8a4098d1458fb2",
+      "count": 1
+    },
+    {
+      "rule_id": "resource-not-closed",
+      "path": "hardening_test.go",
+      "message_key": "resource-not-closed",
+      "source_fingerprint": "efca1e9a0883fd734788e39379b755f7ead20024328f4b1472c2a041afd0dc1c",
+      "count": 1
+    },
+    {
+      "rule_id": "resource-not-closed",
+      "path": "semaphore_test.go",
+      "message_key": "resource-not-closed",
+      "source_fingerprint": "90caa104df62b475783ad89d9cad89380a47ec7a4f5d53ce01bfc5b8cc608777",
+      "count": 2
+    },
+    {
+      "rule_id": "resource-not-closed",
+      "path": "semaphore_test.go",
+      "message_key": "resource-not-closed",
+      "source_fingerprint": "9b84bde61b636b73e29e0b84d397f08d66865ab3417148ebe817f0674bfc3f5a",
+      "count": 1
+    }
+  ]
+}
