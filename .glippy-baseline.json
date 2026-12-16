@@ -23,6 +23,13 @@
       "count": 1
     },
     {
+      "rule_id": "lifecycle/no-process-control",
+      "path": "execute.go",
+      "message_key": "noprocesscontrol",
+      "source_fingerprint": "102efea77796c9d5409373ed09a9ca866c87a65f1462da2d74ece304de53cb21",
+      "count": 1
+    },
+    {
       "rule_id": "resource-not-closed",
       "path": "fuzz_test.go",
       "message_key": "resource-not-closed",
