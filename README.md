@@ -140,11 +140,10 @@ capacity in a replicated workload.
 
 ## Development
 
-Start with `go test ./...` or a focused package/test selector. `make check` and
-`make ci` use bounded checks with the public verifier declared in `.golib.yaml`,
-including named race regressions for permit accounting, cancellation and drain.
-See [contributor verification](CONTRIBUTING.md#verification) for focused fuzzing,
-optional local mutation and explicit full/release qualification.
+Start with `go test ./...` or a focused package/test selector. Run
+`scripts/check.sh` for the same checks CI runs. See
+[contributor verification](CONTRIBUTING.md#verification) for focused fuzzing
+and the stress and leak selections CI also runs.
 
 ## Documentation
 
@@ -159,7 +158,3 @@ optional local mutation and explicit full/release qualification.
 - [Security policy and reporting guidance](SECURITY.md)
 - [Compatibility policy](COMPATIBILITY.md)
 - [Release history](CHANGELOG.md)
-
-For ecosystem-wide selection and ownership guidance, see the versioned
-[Golib ecosystem index](https://github.com/faustbrian/go-library-tools/blob/v1.8.4/docs/ecosystem/README.md)
-and its [Resilience family](https://github.com/faustbrian/go-library-tools/blob/v1.8.4/docs/ecosystem/design-language.md#package-families-and-selection).
