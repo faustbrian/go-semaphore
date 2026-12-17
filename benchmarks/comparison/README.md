@@ -11,12 +11,9 @@ This non-releasable module isolates comparison dependencies from the public
 - `reference_test.go` records where x/sync behaves differently, for zero
   weights and oversized acquires.
 
-`make check`, `make ci` and the shared CI workflow run every module with
-`GOWORK=off`. There this module builds against the semaphore release named in
-its `go.mod`, not against the code in the checkout, so it guards the
-comparison code and the peers' behavior rather than this change. Run it from
-the repository root, where `go.work` makes the semaphore cases use the
-checked-out code:
+`scripts/check.sh`, which CI runs, builds this module through a temporary
+`go.work`, so the semaphore cases use the code in the checkout. Run it from
+the repository root, where `go.work` does the same:
 
 ```sh
 go test ./benchmarks/comparison/...
