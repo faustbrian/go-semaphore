@@ -5,8 +5,14 @@
 
 Size capacity from the protected local resource, not request rate. Weighted
 units must represent one documented, stable resource quantity. `MaxWaiters`
-bounds memory and waiting demand; a full queue is overload evidence and should
-normally fail fast rather than trigger unbounded retries.
+bounds the FIFO, not the number of calling goroutines. A full queue is an
+indication of overload. Normally, fail fast rather than retrying indefinitely.
+
+Use `AcquireWhenReady` only when the caller already owns and limits the
+work, such as a scheduled batch. Bound its lifetime with a context and join
+those callers on shutdown. Calls waiting for queue space do not count toward
+`Snapshot.Waiters`. Prefer `Acquire` for traffic that must shed load and
+`TryAcquire` for callers that cannot wait.
 
 Monitor snapshot utilization (`Acquired / Capacity`), queue depth, rejection
 reasons, cancellation rate, and drain deadlines. Admissions are not downstream

@@ -29,6 +29,19 @@ Queue bounds count linked waiters under the same mutex. `MaxWaiters: 0`
 disables waiting. Values above `MaxWaiters` are rejected at construction so the
 queue is always explicitly bounded.
 
+## Waiting for queue space
+
+With waiting enabled, `AcquireWhenReady` callers that find a full FIFO
+share one notification channel. The next grant, cancellation or close that
+removes a queue entry wakes them. A wake is not a reservation: the callers
+compete for space under the same mutex as new arrivals. They can starve
+before joining the FIFO, but cannot bypass a queued predecessor.
+
+These callers have no queue node, increment no rejection count for a full
+queue and emit no event until they enter the FIFO, acquire weight or fail.
+Cancellation and closure before enqueueing use the same rules as initial
+admission. `Wait` still measures held weight, not caller completion.
+
 ## Cancellation race
 
 An already-done context fails before admission. `Acquire` rechecks cancellation

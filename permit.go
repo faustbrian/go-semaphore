@@ -71,6 +71,22 @@ func (permit *Permit) Release() error {
 // weight even if ctx is now done. Always release the returned permit; canceling
 // ctx does not release it or stop admitted work.
 func (semaphore *Semaphore) Acquire(ctx context.Context, weight int64) (*Permit, error) {
+	return semaphore.acquire(ctx, weight, false)
+}
+
+// AcquireWhenReady is like Acquire but, when a positive MaxWaiters queue is
+// full, it waits for space to compete for admission instead of rejecting work.
+// Callers outside the queue have no FIFO position and are not counted in
+// Snapshot.Waiters. Bound these callers and their lifetimes at the source.
+// A zero MaxWaiters still disables waiting and can return *QueueFullError.
+//
+// Cancellation or Close can interrupt the wait. Once queued, Acquire's grant
+// and cancellation rules apply. Always release a successfully returned permit.
+func (semaphore *Semaphore) AcquireWhenReady(ctx context.Context, weight int64) (*Permit, error) {
+	return semaphore.acquire(ctx, weight, true)
+}
+
+func (semaphore *Semaphore) acquire(ctx context.Context, weight int64, waitForSpace bool) (*Permit, error) {
 	if reason, err := semaphore.validateWeight(weight); err != nil {
 		semaphore.reject(reason, weight)
 		return nil, err
@@ -81,20 +97,37 @@ func (semaphore *Semaphore) Acquire(ctx context.Context, weight int64) (*Permit,
 		return nil, canceledError(err)
 	}
 
-	semaphore.mu.Lock()
-	select {
-	case <-done:
+	for {
+		semaphore.mu.Lock()
+		select {
+		case <-done:
+			semaphore.mu.Unlock()
+			err := ctx.Err()
+			semaphore.recordCancellation(err, weight)
+			return nil, canceledError(err)
+		default:
+		}
+		if semaphore.closed {
+			semaphore.rejections++
+			semaphore.recordEventLocked(EventRejected, ReasonClosed, PermitID(0), weight)
+			semaphore.mu.Unlock()
+			return nil, &ClosedError{}
+		}
+		if !waitForSpace || semaphore.maxWaiters == 0 || semaphore.waiterCount < semaphore.maxWaiters {
+			break
+		}
+
+		// Share a signal, not a second queue. Another caller can fill the
+		// vacancy first, so recheck admission under the lock after each wake.
+		if semaphore.queueSpace == nil {
+			semaphore.queueSpace = make(chan struct{})
+		}
+		space := semaphore.queueSpace
 		semaphore.mu.Unlock()
-		err := ctx.Err()
-		semaphore.recordCancellation(err, weight)
-		return nil, canceledError(err)
-	default:
-	}
-	if semaphore.closed {
-		semaphore.rejections++
-		semaphore.recordEventLocked(EventRejected, ReasonClosed, PermitID(0), weight)
-		semaphore.mu.Unlock()
-		return nil, &ClosedError{}
+		select {
+		case <-space:
+		case <-done:
+		}
 	}
 	if semaphore.waiterCount == 0 && semaphore.capacity-semaphore.acquired >= weight {
 		permit := semaphore.grantLocked(weight)

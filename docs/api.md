@@ -13,6 +13,7 @@ The primary entry points are:
 
 - `New(Config)`: validated construction;
 - `Acquire(context.Context, int64)`: FIFO context-aware admission;
+- `AcquireWhenReady(context.Context, int64)`: wait for room in an enabled FIFO;
 - `TryAcquire(int64)`: immediate fair admission attempt;
 - `Permit.Release`: concurrent exactly-once release;
 - `Execute` and `Semaphore.Run`: release-preserving execution;
