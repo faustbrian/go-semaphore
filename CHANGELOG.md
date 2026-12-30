@@ -2,6 +2,16 @@
 
 ## Unreleased
 
+## 2.1.0 - 2026-12-30
+
+### Added
+
+- Use `AcquireWhenReady` to wait for room in a full FIFO instead of
+  dropping work that a scheduler already dispatched. Callers outside the
+  FIFO have no reserved place and do not count against `MaxWaiters`.
+  Callers must limit their own work and handle cancellation. `Acquire`
+  still rejects a full queue. Zero still disables waiting.
+
 ### Changed
 
 - Run CI with this repository's own `scripts/check.sh` and standard tools
