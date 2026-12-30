@@ -47,6 +47,7 @@ type Snapshot struct {
 	// Available is Capacity minus Acquired, even after Close.
 	Available int64
 	// Waiters counts queued acquisitions not yet granted or removed.
+	// Callers waiting for space outside the queue are not included.
 	Waiters int
 	// Admissions counts successful acquisitions, not completed operations.
 	Admissions uint64
@@ -77,6 +78,8 @@ type Semaphore struct {
 	waiterCount   int
 	waiterHead    *waiter
 	waiterTail    *waiter
+	// removeWaiterLocked closes this signal on the next FIFO departure.
+	queueSpace    chan struct{}
 	events        []Event
 	eventHead     int
 	eventCount    int
@@ -188,6 +191,10 @@ func (semaphore *Semaphore) removeWaiterLocked(waiter *waiter) {
 	waiter.previous = nil
 	waiter.next = nil
 	semaphore.waiterCount--
+	if semaphore.queueSpace != nil {
+		close(semaphore.queueSpace)
+		semaphore.queueSpace = nil
+	}
 }
 
 // Wait blocks until all acquired weight is returned or ctx is done. It does

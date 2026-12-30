@@ -82,6 +82,10 @@ callers permit. Observation is caller-pulled and invokes no callback.
   fails immediately.
 - `Acquire` admits immediately only when capacity is available and the queue is
   empty. Otherwise it enters the bounded FIFO queue or returns `ErrQueueFull`.
+- `AcquireWhenReady` lets already dispatched work wait for an opening in a
+  full, positive-size queue. Until a caller joins the queue it has no FIFO
+  position. Limit the number of callers and cancel them on shutdown.
+  `MaxWaiters: 0` still disables waiting.
 - `TryAcquire` never waits and never bypasses queued callers. Capacity
   unavailability is `(nil, false, nil)`; invalid, oversized, and closed states
   return typed errors.
